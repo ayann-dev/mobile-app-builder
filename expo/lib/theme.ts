@@ -1,6 +1,6 @@
 import { DarkTheme, DefaultTheme, type Theme } from "expo-router";
 import { colorScheme, useColorScheme } from "nativewind";
-import { type ColorValue, DynamicColorIOS, Platform, StyleSheet } from "react-native";
+import { type ColorValue, DynamicColorIOS, Platform, StyleSheet, type ViewStyle } from "react-native";
 
 export { innerRadius, radius } from "./radius";
 
@@ -11,43 +11,55 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
+// CBSE Studio: a calm board-paper desk. Slate indigo is the one committed colour; sage marks value points and what is done.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
+    background: "#fbfbfd",
+    foreground: "#1d1d1f",
     card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    cardForeground: "#1d1d1f",
+    primary: "#2c3e50",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
+    secondary: "#f0f0f3",
+    secondaryForeground: "#1d1d1f",
+    muted: "#f0f0f3",
+    mutedForeground: "#6e6e73",
     destructive: "#d70015",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#e5e5ea",
+    input: "#f0f0f3",
+    sage: "#2e7d32",
+    sageSoft: "#e8f5e9",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
+    background: "#0b0c0e",
+    foreground: "#f5f5f7",
     card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
+    cardForeground: "#f5f5f7",
+    primary: "#afc3d8",
+    primaryForeground: "#14202b",
     secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
+    secondaryForeground: "#f5f5f7",
     muted: "#2c2c2e",
-    mutedForeground: "#98989d",
+    mutedForeground: "#a1a1a6",
     destructive: "#ff453a",
     destructiveForeground: "#000000",
     border: "#38383a",
     input: "#2c2c2e",
+    sage: "#81c784",
+    sageSoft: "#1b3a1e",
   },
 } as const;
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
+
+/** Whisper-soft lift for cards on the alabaster ground; the dark appearance relies on its hairline ring instead. */
+export function useDepth(): ViewStyle {
+  const dark = useAppColorScheme() === "dark";
+  if (dark) return {};
+  return { shadowColor: "#1d1d1f", shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 2 };
+}
 
 // NativeWind's store is what `dark:` utilities read, so hook colors and utilities cannot disagree.
 export function useAppColorScheme(): ColorScheme {

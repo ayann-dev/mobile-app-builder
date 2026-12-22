@@ -17,7 +17,8 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { StoreProvider } from "../lib/store";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -57,6 +58,16 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const c = useThemeColors();
+  // A pushed screen keeps the alabaster ground under a plain bar with no rule beneath it.
+  const bar = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerTintColor: c.primary,
+    headerTitleStyle: { color: c.foreground },
+    headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
+    contentStyle: { backgroundColor: c.background },
+  } as const;
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -86,12 +97,19 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <StoreProvider>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        ...platformStackOptions,
+                      }}
+                    >
+                      <Stack.Screen name="(tabs)" />
+                      <Stack.Screen name="chapter/[id]" options={{ ...bar, title: "", headerBackTitle: "Learn" }} />
+                      <Stack.Screen name="paper/[id]" options={{ ...bar, title: "Timed mode", headerBackTitle: "Papers" }} />
+                      <Stack.Screen name="settings" options={{ ...bar, title: "Profile", presentation: "modal" }} />
+                    </Stack>
+                  </StoreProvider>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

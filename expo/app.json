@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Mobile App Builder",
+    "name": "CBSE Studio",
     "slug": "p402fee728fd9438a9af4353c0631f021",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p402fee728fd9438a9af4353c0631f021",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
